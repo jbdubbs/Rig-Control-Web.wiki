@@ -81,7 +81,7 @@ RigControl Web includes a full iambic CW keyer that works from any browser or th
 
 ### Enabling the Keyer
 
-Open **General Settings → KEYER** and toggle **Enable CW Keyer** on. The keyer only becomes active once the audio subsystem is running (join audio first). Once enabled, an indicator in the Quick Controls area shows the current key state and WPM.
+Open **General Settings → KEYER** and toggle **Enable CW Keyer** on. The keyer becomes active as soon as the rig is connected — no audio session is required. Once enabled, an indicator in the Quick Controls area shows the current WPM.
 
 ### Keyboard Keys (Desktop)
 
@@ -91,6 +91,8 @@ By default:
 - **Space** — Straight key (when straight key mode is selected)
 
 Keys can be rebound in the KEYER settings tab — click the binding field and press any key to reassign it. Key presses are ignored when a text input has focus, so you can still type normally while the keyer is enabled.
+
+The default Left Ctrl / Right Ctrl bindings also match the vBand USB paddle interface, so a vBand plugged into a USB port works without any rebinding.
 
 ### Touch Paddles (Phone and Tablet)
 
@@ -125,7 +127,7 @@ The physical key signal can be sent three ways (configured in KEYER settings):
 |--------|-------------|
 | **DTR** | Keys a DTR line on a serial port (most common — works with Digirig, SignaLink, and similar) |
 | **RTS** | Keys an RTS line on the same or a different serial port |
-| **rigctld-PTT** | Uses Hamlib's PTT command — useful for radios where the key line is handled by the rig itself |
+| **CAT PTT** | Uses Hamlib's PTT command to key the radio. **Last resort only** — most radios process CAT commands too slowly for clean CW timing. Only use this if your radio is specifically known to handle fast CAT keying. |
 
 ### TUNE
 

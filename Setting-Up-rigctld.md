@@ -128,7 +128,7 @@ In brief: in the Spectrum Scope settings modal, set **Source** to **Hamlib UDP**
 
 #### Multicast Address and Port
 
-The default multicast address (`224.0.0.1`) and port (`4531`) match Hamlib's defaults and work for single-machine setups. Advanced users running `rigctld` on a separate machine from the app can change these to route spectrum data across a network.
+The default multicast address (`224.0.0.1`) and port (`4532`) work for single-machine setups. Advanced users running `rigctld` on a separate machine from the app can change these to route spectrum data across a network.
 
 ---
 

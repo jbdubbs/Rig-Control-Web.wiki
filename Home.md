@@ -44,9 +44,9 @@ Both layouts show the same information and controls, just arranged differently f
 - [FT-710 Spectrum Scope Setup](FT-710-Spectrum-Scope-Setup) — Live panadapter for the Yaesu FT-710 via USB
 - [Connecting the Local Client](Connecting-the-Local-Client) — Connect to your rig and understand the status display
 - [Controls](Controls) — VFO, mode, meters, PTT, and radio function buttons
-- [CW Keying Setup](CW-Keying-Setup) — Configure your radio and the app for CW keying over USB
 - [Audio and Video](Audio-and-Video) — Set up the audio feed and video display
 - [Remote Access](Remote-Access) — Connect from another device over your network or VPN
 - [POTA, SOTA, and WWFF Spots](POTA-and-SOTA-Spots) — Live activator spots with click-to-tune
 - [Solar and Propagation](Solar-and-Propagation) — HF/VHF band conditions, solar indices, and the MUF world map
+- [WSJTX Integration](WSJTX-Integration) — Use WSJTX for FT8, FT4, and other digital modes via the wsjtx-bridge helper
 - [Diagnostic Logging](Diagnostic-Logging) — Capture debug output for troubleshooting and bug reports

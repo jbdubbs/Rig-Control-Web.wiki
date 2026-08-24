@@ -1,6 +1,6 @@
 # RigControl Web — User Guide
 
-RigControl Web is a radio control dashboard that runs in any web browser. It connects to your radio through Hamlib's `rigctld` program, giving you real-time frequency and mode display, one-click tuning, transmit and receive audio over the network, a live video feed of your radio's front panel, a full iambic CW keyer with local sidetone, live spot displays for Parks on the Air (POTA), Summits on the Air (SOTA), and World Wide Flora & Fauna (WWFF), and solar/propagation data with a live MUF world map. Access requires a login — every user has their own account and the server includes a full admin panel for user management.
+RigControl Web is a radio control dashboard that runs in any web browser. It connects to your radio through Hamlib's `rigctld` program, giving you real-time frequency and mode display, one-click tuning, transmit and receive audio over the network, a live video feed of your radio's front panel, a full iambic CW keyer with local sidetone, live spot displays for Parks on the Air (POTA), Summits on the Air (SOTA), World Wide Flora & Fauna (WWFF), and a live DX Cluster feed, and solar/propagation data with a live MUF world map. Access requires a login — every user has their own account and the server includes a full admin panel for user management.
 
 Whether you are sitting at your shack computer or connecting from a phone, tablet, or laptop across the room (or across the country over a VPN), the interface adapts to your screen size automatically.
 
@@ -53,6 +53,7 @@ Both layouts show the same information and controls, just arranged differently f
 - [Audio and Video](Audio-and-Video) — Set up the audio feed and video display
 - [Remote Access](Remote-Access) — Connect from another device over your network or VPN
 - [POTA, SOTA, and WWFF Spots](POTA-and-SOTA-Spots) — Live activator spots with click-to-tune
+- [DX Cluster Spotting](DX-Cluster-Spotting) — Live telnet DX Cluster feed with callsign/prefix and keyword filtering for hunting specific stations or regions
 - [Solar and Propagation](Solar-and-Propagation) — HF/VHF band conditions, solar indices, and the MUF world map
 - [WSJTX Integration](WSJTX-Integration) — Use WSJTX for FT8, FT4, and other digital modes via the wsjtx-bridge helper
 - [Diagnostic Logging](Diagnostic-Logging) — Capture debug output for troubleshooting and bug reports

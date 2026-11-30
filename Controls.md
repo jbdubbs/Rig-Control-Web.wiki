@@ -270,6 +270,20 @@ The **RF Level** slider controls the radio's receiver RF gain, separate from tra
 
 ---
 
+## Customizing the Controls and RF Levels Panels
+
+The **Controls** and **RF Levels** panels each have a small gear icon in their header (on the phone layout there is one gear for both). It opens a checklist of the buttons or sliders the panel can show, so you can hide ones you never use and add ones your radio supports but the app does not show by default. **Reset to defaults** restores the original set.
+
+- **Built-in items** (Power, PTT, Tune, ATT, P.AMP, NB, ANF, AGC, DNR, and the RF Power, RF Level, DNR Level and NB Level sliders) are always listed and shown by default.
+- **Extra items** are listed only if your radio's Hamlib driver reports them, and are hidden by default. Buttons: VOX, PROC, MON, QSK, NB2, MN, APF, Lock, RIT, XIT, TONE, TSQL. Sliders: Mic Gain, Processor, Monitor Gain, VOX Gain, VOX Delay, Anti-VOX, AF Gain, Squelch, IF Shift, Notch Frequency, CW Pitch, Keyer Speed, Break-in Delay, RIT and XIT offsets (with a Zero button), and a CTCSS tone picker. Which of these appear depends on the radio model, so a radio with fewer capabilities simply shows a shorter list.
+- Some buttons show their value on the button, for example `RIT +120 Hz` or `TONE 100.0`.
+- Your choices are saved **per user and per layout** (compact and phone separately) in this browser.
+- RigControl Web only reads the extra values from the radio while some connected client is showing them, so unused items add no polling load.
+
+> Hamlib does not expose every radio setting. For example, mic EQ is not available.
+
+---
+
 ## FT8 Decoder
 
 The **FT8 Decoder** panel decodes FT8 signals from the received audio, entirely in your browser (WebAssembly in a background worker — nothing extra runs on the server). It is intended as a quick way to see who is on the band, or to show off reception at a club event, before firing up a full FT8 setup such as WSJT-X. It is not a replacement for WSJT-X (see [WSJTX Integration](WSJTX-Integration)).
@@ -308,7 +322,7 @@ The **Fast / Balanced / Deep** selector in the panel header trades CPU time for 
 
 On the phone layout, all of the controls above are available inside the collapsible **Quick Controls** panel. Tap the panel header to expand it. The large PTT button at the bottom of the screen is always visible regardless of whether Quick Controls is expanded.
 
-The phone header's **hamburger menu** contains Connect/Disconnect, Settings, layout **Edit**, **Log out**, and **Full Screen**. Full Screen also requests a screen wake lock so the display does not sleep while you operate; it releases when you leave full screen. (iOS Safari has limited full-screen support, but the stay-awake part still works.)
+The header **hamburger menu** (shared with the compact layout) contains Connect/Disconnect, Settings, **Edit Layout**, Theme, UI Scale, **Sign out**, and, in the desktop app, **Full Screen** (a plain window full-screen toggle, the same as F11) and, on the phone layout only, **Full Screen & Stay Awake**. Full Screen also requests a screen wake lock so the display does not sleep while you operate; it releases when you leave full screen. (iOS Safari has limited full-screen support, but the stay-awake part still works.)
 
 When the CW keyer is enabled and the rig is in a CW mode, the PTT button at the bottom is automatically replaced by the dit/dah touch paddles described in the [CW Keyer](#cw-keyer) section above.
 
@@ -317,13 +331,11 @@ When the CW keyer is enabled and the rig is in a CW mode, the PTT button at the 
 
 ## Display Scaling (High-DPI Screens)
 
-If the interface is too small on a 4K or other high-resolution display, enlarge it with the **zoom button** (magnifier with a plus) in the top bar. Clicking it opens a slider from **50% to 200%** in 25% steps. The scale is applied when you release the slider, and the button turns green whenever the scale is not 100%. **Reset to 100%** is in the same popover. Click outside it or press Escape to close it.
-
-On the phone layout the same control is in the **hamburger menu**, in the **UI Scale** row, as − / + buttons over the same 50% to 200% range. The menu stays open while you step the scale.
+If the interface is too small on a 4K or other high-resolution display, enlarge it from the header **hamburger menu**, in the **UI Scale** row, with the − / + buttons (50% to 200% in 25% steps) and the reset button to return to 100%. The menu stays open while you step the scale; click outside it or press Escape to close it.
 
 - The setting applies to **this device only** and is remembered by this browser or desktop app. It is not shared with other clients connected to the same server.
 - In the desktop app it uses the Chromium zoom factor. In a browser it uses CSS zoom.
 - Enlarging the interface reduces the page width available to the layout. Once the effective width drops below 768 px, for example a small window enlarged far enough, the app switches to the phone layout.
-- In the desktop app, **Ctrl and +** (either the unshifted `=` key or the numpad plus), **Ctrl and −**, and **Ctrl and 0** also zoom, and that zoom is kept across reloads. It is separate from the top-bar scale, and the two multiply if you use both. In a browser, the browser's own zoom works the same way.
+- In the desktop app, **Ctrl and +** (either the unshifted `=` key or the numpad plus), **Ctrl and −**, and **Ctrl and 0** also zoom, and that zoom is kept across reloads. It is separate from the menu's UI Scale, and the two multiply if you use both. In a browser, the browser's own zoom works the same way.
 
-**Desktop app launch flag.** Chromium's `--force-device-scale-factor` also works with the desktop app, for example `./RigControl-Web.AppImage --force-device-scale-factor=2`. To make it permanent on Linux, add it to the `Exec=` line of the app's `.desktop` file. The top-bar scale is the simpler option.
+**Desktop app launch flag.** Chromium's `--force-device-scale-factor` also works with the desktop app, for example `./RigControl-Web.AppImage --force-device-scale-factor=2`. To make it permanent on Linux, add it to the `Exec=` line of the app's `.desktop` file. The menu's UI Scale is the simpler option.

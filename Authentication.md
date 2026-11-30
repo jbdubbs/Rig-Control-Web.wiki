@@ -42,7 +42,7 @@ Both roles have identical access to the radio controls, audio, and spots feature
 
 Any logged-in user can change their own password:
 
-1. Open **General Settings** (gear icon).
+1. Open the header **menu** (☰) → **Settings**.
 2. Click **Change Password** in the header area (shown next to your callsign and the Logout button).
 3. Enter your current password, then your new password (minimum 8 characters, maximum 72 characters).
 
@@ -52,7 +52,7 @@ Passwords are hashed with bcrypt (cost factor 12). The 72-character limit is enf
 
 ## Logging Out
 
-Click the **Logout** button in the top-right corner of the app header. Your JWT token is removed from `localStorage` and the login screen appears immediately.
+Open the header **menu** (☰) and choose **Sign out**. Your JWT token is removed from `localStorage` and the login screen appears immediately.
 
 ---
 
@@ -78,6 +78,8 @@ Lists all currently authenticated connections with their callsign, role, IP addr
 
 **Force Logout** disconnects a specific session. The affected client is sent an `auth:kicked` event and returns to the login screen.
 
+**Limit each user to one active session** (checkbox, off by default) lets an account be signed in on only one browser or app at a time. When another browser, device or the desktop app signs in with the password, the older one is signed out and shown "You were signed out because this account is signed in on another device." Tabs of the same browser share one session, so they never sign each other out. Admin accounts are exempt. Turning the option on immediately signs out all but the newest session of each regular user. A signed-out client cannot rejoin from its saved login while another device holds the session; it must sign in again.
+
 ### Audit Log
 
 A timestamped log of authentication events (newest first). Events recorded:
@@ -88,6 +90,8 @@ A timestamped log of authentication events (newest first). Events recorded:
 | `login_failed` | Failed login attempt (bad credentials or non-existent user) |
 | `logout` | User-initiated logout |
 | `force_logout` | Admin-forced session termination |
+| `session_replaced` | A new login signed out an older session (single-session limit) |
+| `single_session_changed` | Admin turned the single-session limit on or off |
 | `password_changed` | Successful self-service password change |
 | `user_created` | Admin created a new user |
 | `user_deleted` | Admin deleted a user |
@@ -95,6 +99,7 @@ A timestamped log of authentication events (newest first). Events recorded:
 | `preferences_cleared` | Admin cleared a user's stored preferences |
 | `lockout_cleared` | Admin manually unlocked a locked-out callsign |
 | `factory_reset` | Factory reset executed |
+| `port_changed` | Server port changed (`old -> new`) |
 
 Each entry shows its full date and time. The audit log is capped at the most recent 1000 entries. The log defaults to showing the 50 most recent; use the limit input to request more.
 
@@ -107,6 +112,14 @@ Displays callsigns that are currently locked out due to repeated failed login or
 ### System Info
 
 Shows the application version, server uptime, Node.js version, and TLS certificate expiry date.
+
+### Change Server Port
+
+The Danger Zone's **Change Server Port** moves the HTTPS server off the default 3000 (range 1024-65535). The server re-binds immediately, saves the choice to `server-config.json` in its data directory, and drops existing connections. The Electron app follows to the new port automatically. Browsers treat the new port as a new site: reload at the new address, accept the certificate warning again, and sign in again (saved layouts are stored per address). The TLS certificate needs no change since it covers IPs, not ports. You must open the new port in your firewall (the Windows installer only adds a rule for 3000) and, for Docker with `-p` mappings, update the mapping. If the `RCW_PORT` environment variable is set it takes precedence and the control is locked.
+
+### Header Text
+
+Shows a short line of text (up to 50 characters, for example the radio name and location) in the middle of the app header for **every** user. Type it in the **Header Text** section and click **Apply**; leave it empty to remove it. It stays on one line and is cut off with an ellipsis if it does not fit. In the collapsed header a status notice (such as an SWR trip or a powered-down radio) temporarily takes its place, and the text returns when the notice clears. Control and invisible characters are stripped.
 
 ### Factory Reset
 

@@ -49,6 +49,7 @@ Each spots panel shows a table with the following columns:
 
 | Column | What it shows |
 |--------|--------------|
+| **✓** | The "Already Hunted" checkbox (see below) |
 | **Activator** | The callsign of the station on the air |
 | **Frequency** | The frequency in MHz where they are operating |
 | **Mode** | The operating mode (SSB, CW, FT8, etc.) |
@@ -56,6 +57,17 @@ Each spots panel shows a table with the following columns:
 | **Age** | How long ago this spot was posted (e.g. "2m ago") |
 
 Only the most recent spot per activator is shown — if the same callsign has been spotted multiple times, only the latest one appears.
+
+### Already Hunted
+
+Tick the checkbox in the first column to mark a station you have already worked. The row is dimmed but stays where it is, so sorting and the "on frequency" pinning are unchanged. The mark clears itself when:
+
+- the UTC day changes,
+- the station's **band** changes,
+- the station's **mode** changes, or
+- the station moves to a different **park, summit or reference**.
+
+Marks are kept separately for POTA, SOTA and WWFF. They are stored in your browser, per login callsign, so they are not shared with other users or other devices.
 
 ---
 
@@ -67,11 +79,11 @@ Click any column header to sort by that column. Clicking the same header again r
 
 ## Click-to-Tune
 
-Click any row in the spots table to instantly tune your radio to that frequency and set the correct mode.
+Click a spot's frequency in the spots table to instantly tune your radio to it and set the correct mode. (The Already Hunted checkbox never tunes the radio.)
 
 For SSB spots, the app automatically selects **USB** for frequencies above 10 MHz and **LSB** for frequencies at or below 10 MHz, following the standard band plan convention.
 
-> You must be connected to your rig (green status dot in the header) for click-to-tune to work. If you are not connected, the spot rows are grayed out with a tooltip reminding you to connect first.
+> You must be connected to your rig (the header menu button is green) for click-to-tune to work. If you are not connected, the frequency links are grayed out with a tooltip reminding you to connect first.
 
 ---
 
